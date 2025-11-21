@@ -34,3 +34,6 @@ packages/
 # Ignorer les fichiers de logs générés par le script
 logs/
 *.log
+
+# Ignorer les données téléchargées depuis OpenFDA
+openfda_drug_events/
