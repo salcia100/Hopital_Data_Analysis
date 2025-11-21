@@ -8,10 +8,12 @@ Fonctionnalités :
 - Télécharge les fichiers .zip, les extrait en .json, puis supprime les archives
 - Évite de re-télécharger les JSON déjà présents
 - Gère aussi un dataset spécial "all_other"
+- Enregistre les logs dans un fichier dédié par exécution dans le dossier `logs/`
 
 Sortie :
 - Dossier `openfda_drug_events/<année>/` contenant les fichiers JSON
 - Dossier `openfda_drug_events/all_other/` pour les données spéciales
+- Dossier `logs/` contenant les fichiers de log
 
 Usage :
     python fda_fetch.py
@@ -23,6 +25,7 @@ import zipfile
 from tqdm import tqdm
 import traceback
 from typing import List
+from datetime import datetime
 
 # URL racine des données openFDA pour les événements liés aux médicaments
 BASE_URL: str = "https://download.open.fda.gov/drug/event"
@@ -36,15 +39,32 @@ SPECIAL: List[str] = ["all_other"]
 # Dossier de sortie racine pour les données téléchargées
 OUTPUT_DIR: str = "openfda_drug_events"
 
+# Dossier de logs
+LOG_DIR: str = "logs"
+os.makedirs(LOG_DIR, exist_ok=True)
+
+# Fichier de log propre à chaque exécution (timestamp)
+timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+LOG_FILE: str = os.path.join(LOG_DIR, f"log_{timestamp}.txt")
+
 
 def log(msg: str) -> None:
     """
-    Affiche un message dans la console, avec flush immédiat.
+    Affiche un message dans la console (flush) et l'ajoute au fichier de log courant.
 
     Args:
-        msg: Texte du message à afficher.
+        msg: Texte du message à afficher/enregistrer.
     """
+    # Affichage console
     print(msg, flush=True)
+
+    # Écriture dans le fichier de log
+    try:
+        with open(LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(msg + "\n")
+    except Exception:
+        # On évite de faire planter le script si jamais l'écriture du log échoue
+        pass
 
 
 def download_file(url: str, dest_path: str) -> bool:
@@ -98,6 +118,7 @@ def unzip_and_remove(zip_path: str, extract_folder: str) -> None:
         with zipfile.ZipFile(zip_path, "r") as z:
             z.extractall(extract_folder)
         os.remove(zip_path)
+        log(f"[unzip_and_remove] Extracted and removed: {zip_path}")
     except Exception as e:
         log(f"[unzip_and_remove] ERROR: {e}")
         log(traceback.format_exc())
@@ -188,6 +209,7 @@ def process_year(year: int) -> None:
     Args:
         year: Année à traiter (exemple : 2010).
     """
+    log(f"[process_year] Start year {year}")
     folder = os.path.join(OUTPUT_DIR, str(year))
     os.makedirs(folder, exist_ok=True)
 
@@ -228,6 +250,7 @@ def process_special() -> None:
     - Télécharge toutes les parties `drug-event` associées à ce nom
     """
     for name in SPECIAL:
+        log(f"[process_special] Start special dataset: {name}")
         folder = os.path.join(OUTPUT_DIR, name)
         os.makedirs(folder, exist_ok=True)
 
@@ -236,9 +259,14 @@ def process_special() -> None:
 
 
 if __name__ == "__main__":
+    log("=== Début de l'exécution ===")
+    log(f"Log file: {LOG_FILE}")
+
     # Traitement de toutes les années configurées
     for year in YEARS:
         process_year(year)
 
     # Traitement des datasets spéciaux
     process_special()
+
+    log("=== Fin de l'exécution ===")
