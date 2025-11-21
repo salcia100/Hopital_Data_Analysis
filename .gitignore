@@ -30,3 +30,7 @@ _ReSharper*/
 .vs/
 #Nuget packages folder
 packages/
+
+# Ignorer les fichiers de logs générés par le script
+logs/
+*.log
