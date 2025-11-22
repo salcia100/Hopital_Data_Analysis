@@ -8,7 +8,7 @@ Les fichiers téléchargés contiennent les rapports anonymisés soumis à la FD
 
 ##  Fonctionnalités
 
--  Téléchargement automatique des datasets OpenFDA (années **2004 → 2025**)
+-  Téléchargement automatique des datasets OpenFDA (années **2010 → 2025**)
 -  Gestion des 4 trimestres : `q1`, `q2`, `q3`, `q4`
 -  Gestion des fichiers multi-parties : `drug-event-0001-of-0042.json.zip`, `drug-event-0002-of-0042.json.zip`, etc.
 -  Décompression automatique des `.zip` → `.json`
@@ -26,8 +26,8 @@ Les fichiers téléchargés contiennent les rapports anonymisés soumis à la FD
 Après exécution du script, on obtient :
 
 openfda_drug_events/
-2004/
-2005/
+2010/
+2011/
 ...
 2025/
 all_other/

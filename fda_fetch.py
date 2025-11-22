@@ -3,7 +3,7 @@ Script pour télécharger en masse les fichiers d'événements indésirables li�
 (drug adverse events) depuis openFDA : https://download.open.fda.gov/drug/event
 
 Fonctionnalités :
-- Parcourt les années configurées (2004–2025) et les 4 trimestres (q1 à q4)
+- Parcourt les années configurées (2010–2025) et les 4 trimestres (q1 à q4)
 - Gère les fichiers multi-parties de type `drug-event-0001-of-0042.json.zip`
 - Télécharge les fichiers .zip, les extrait en .json, puis supprime les archives
 - Évite de re-télécharger les JSON déjà présents
@@ -30,8 +30,8 @@ from datetime import datetime
 # URL racine des données openFDA pour les événements liés aux médicaments
 BASE_URL: str = "https://download.open.fda.gov/drug/event"
 
-# Années à traiter (inclus : 2004 à 2025)
-YEARS: List[int] = list(range(2004, 2026))
+# Années à traiter (inclus : 2010 à 2025)
+YEARS: List[int] = list(range(2010, 2026))
 
 # Collections spéciales à traiter en plus des années
 SPECIAL: List[str] = ["all_other"]
