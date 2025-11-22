@@ -11,8 +11,8 @@ Fonctionnalités :
 - Enregistre les logs dans un fichier dédié par exécution dans le dossier `logs/`
 
 Sortie :
-- Dossier `openfda_drug_events/<année>/` contenant les fichiers JSON
-- Dossier `openfda_drug_events/all_other/` pour les données spéciales
+- Dossier `data/openfda_drug_events/<année>/` contenant les fichiers JSON
+- Dossier `data/openfda_drug_events/all_other/` pour les données spéciales
 - Dossier `logs/` contenant les fichiers de log
 
 Usage :
@@ -36,11 +36,16 @@ YEARS: List[int] = list(range(2010, 2026))
 # Collections spéciales à traiter en plus des années
 SPECIAL: List[str] = ["all_other"]
 
+BASE_DIR: str = os.path.dirname(os.path.abspath(__file__))
+
 # Dossier de sortie racine pour les données téléchargées
-OUTPUT_DIR: str = "openfda_drug_events"
+OUTPUT_DIR: str = os.path.join(BASE_DIR, "data", "openfda_drug_events")
 
 # Dossier de logs
-LOG_DIR: str = "logs"
+LOG_DIR: str = os.path.join(BASE_DIR, "logs")
+
+# création des dossiers racine si besoin
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(LOG_DIR, exist_ok=True)
 
 # Fichier de log propre à chaque exécution (timestamp)
