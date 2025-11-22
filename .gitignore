@@ -36,4 +36,4 @@ logs/
 *.log
 
 # Ignorer les données téléchargées depuis OpenFDA
-openfda_drug_events/
+data/openfda_drug_events/
