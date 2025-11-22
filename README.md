@@ -38,3 +38,40 @@ log_2025-02-12_18-04-12.txt
 ...
 
 Chaque fichier `log_YYYY-MM-DD_HH-MM-SS.txt` correspond à une exécution du script.
+
+# Script `extract_reactions.py`
+
+## Objectif
+
+Ce script parcourt les fichiers JSON FAERS / openFDA téléchargés dans le dossier
+`data/openfda_drug_events/` et extrait tous les termes de réactions (`reactionmeddrapt`)
+présents dans les dossiers d'années et de datasets spéciaux.
+
+Il produit :
+
+- une **liste unique** des réactions dans `docs/all_reactions.txt`
+- un **fichier de log** d'exécution détaillé dans `logs/log_extract_reactions_<timestamp>.txt`
+
+---
+
+## Entrées
+
+- Dossier `data/openfda_drug_events/` contenant les fichiers JSON, organisé par année
+  (et éventuellement par sous-dossiers comme `all_other/`).
+- Les fichiers doivent contenir une clé `results` avec des enregistrements conformes
+  à la structure FAERS / openFDA.
+
+---
+
+## Sorties
+
+- `docs/all_reactions.txt`  
+  Fichier texte listant une réaction par ligne, triée par ordre alphabétique.
+
+- `logs/log_extract_reactions_<timestamp>.txt`  
+  Fichier de log contenant :
+  - les noms des fichiers JSON parcourus
+  - les erreurs de parsing possibles
+  - les compteurs de fichiers traités et de réactions extraites
+
+---
