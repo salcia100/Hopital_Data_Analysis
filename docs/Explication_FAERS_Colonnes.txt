@@ -5,7 +5,7 @@ Explication des Colonnes du Jeu de Données FAERS (FDA)
 Les données FAERS regroupent les déclarations d’effets indésirables rapportés aux États-Unis.
 Voici la signification des champs les plus utilisés.
 
-🔹 1. Champs Principaux du Rapport
+  1. Champs Principaux du Rapport
 
 safetyreportid
 Identifiant unique attribué à chaque rapport d’effet indésirable.
@@ -66,7 +66,7 @@ Organisation destinataire (souvent non renseigné).
 patient
 Bloc contenant les détails sur le patient, les réactions et les médicaments.
 
-🔹 2. Informations sur le Patient
+  2. Informations sur le Patient
 
 patientonsetage
 Âge du patient lors de l'événement.
@@ -94,13 +94,13 @@ Sexe :
 
 0 = Inconnu
 
-🔹 3. Réactions Indésirables
+  3. Réactions Indésirables
 
 reactionmeddrapt
 Terme de réaction codé selon MedDRA, un dictionnaire standardisé utilisé mondialement.
 Exemple : RASH, DEPRESSION, HEADACHE, etc.
 
-🔹 4. Informations sur les Médicaments
+  4. Informations sur les Médicaments
 
 drugcharacterization
 Rôle du médicament :
@@ -133,7 +133,7 @@ Format + date du début de traitement.
 drugenddateformat / drugenddate
 Format + date de fin de traitement.
 
-🧩 Exemple Simplifié d’Interprétation
+ Exemple Simplifié d’Interprétation
 {
   "safetyreportid": "4339286-0",
   "serious": "2",

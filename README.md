@@ -1,7 +1,6 @@
 # fda_fetch.py — Téléchargeur massif de données OpenFDA (Drug Adverse Events)
 
-Ce projet contient un script Python permettant de **télécharger en masse** les données publiques des événements indésirables liés aux médicaments (*Drug Adverse Events*) depuis  
-➡️ https://download.open.fda.gov/drug/event/
+Ce projet contient un script Python permettant de **télécharger en masse** les données publiques des événements indésirables liés aux médicaments (*Drug Adverse Events*) depuis  https://download.open.fda.gov/drug/event/
 
 Les fichiers téléchargés contiennent les rapports anonymisés soumis à la FDA concernant des effets secondaires liés aux médicaments.
 
