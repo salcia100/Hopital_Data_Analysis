@@ -74,4 +74,12 @@ Il produit :
   - les erreurs de parsing possibles
   - les compteurs de fichiers traités et de réactions extraites
 
+
+===== RÉSUMÉ DEBUG =====
+- Fichiers JSON détectés      : 511
+- Fichiers JSON valides       : 511
+- Réactions extraites (total) : 17261436
+- Réactions uniques           : 31621
+
+OK: fichier généré -> all_reactions.txt
 ---
