@@ -22,13 +22,6 @@ import os
 import json
 from datetime import datetime
 
-# === Chemins de base en fonction de la structure du projet ===
-# PROJET DATA MINING/
-#   ├── data/openfda_drug_events/
-#   ├── docs/
-#   ├── logs/
-#   └── scripts/extract_reactions.py
-
 # Racine du projet = parent du dossier "scripts"
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
