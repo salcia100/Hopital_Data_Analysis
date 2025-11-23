@@ -75,7 +75,7 @@ Il produit :
   - les compteurs de fichiers traités et de réactions extraites
 
 
-===== RÉSUMÉ DEBUG =====
+## ===== RÉSUMÉ DEBUG =====
 - Fichiers JSON détectés      : 511
 - Fichiers JSON valides       : 511
 - Réactions extraites (total) : 17261436
@@ -83,3 +83,41 @@ Il produit :
 
 OK: fichier généré -> all_reactions.txt
 ---
+
+# Script faers_dataset_cleaning.py — Nettoyage et construction du dataset FAERS
+
+Ce script transforme les fichiers JSON bruts (téléchargés depuis OpenFDA grâce au script fda_fetch.py) en un dataset exploitable au format CSV, nettoyé et structuré.
+
+Il permet d’obtenir un fichier final propre, utilisable directement pour l’analyse, la data science ou le machine learning.
+
+## Fonctionnalités
+
+Parcours récursif de tous les fichiers JSON FAERS dans : data/openfda_drug_events/
+
+Extraction :
+  -informations patient : âge, sexe, poids…
+  -réactions : réaction principale + liste complète
+  -médicament principal (suspect si possible)
+  -métadonnées du rapport FAERS : dates, sérieux, identifiants…
+
+Nettoyage :
+  -suppression des enregistrements incomplets :
+    -sans réaction principale
+    -sans nom de médicament
+  -conversion des dates (YYYYMMDD → datetime standard)
+  -normalisation des âges
+
+## Export clair et propre : data/dataset_clean_faers_simple.csv
+
+Ce CSV contient :
+  Champ	Description
+  report_id	identifiant du rapport FAERS
+  age	âge du patient (nombre)
+  sex	sexe du patient
+  main_reaction	réaction principale
+  all_reactions	liste de toutes les réactions
+  drug_name	médicament suspect
+  drug_indication	indication du médicament
+  drug_route	voie d’administration
+  date	date reçue par la FDA
+
