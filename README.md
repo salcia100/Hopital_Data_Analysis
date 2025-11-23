@@ -121,3 +121,12 @@ Ce CSV contient :
   drug_route	voie d’administration
   date	date reçue par la FDA
 
+## ===== RÉSUMÉ DEBUG =====
+
+Dossier utilisé : data/openfda_drug_events
+Nombre de fichiers JSON trouvés : 511
+Nombre total d’enregistrements extraits : 5753966
+Nombre final d’enregistrements : 5753966
+
+Export CSV terminé : data/dataset_clean_faers_simple.csv
+---
