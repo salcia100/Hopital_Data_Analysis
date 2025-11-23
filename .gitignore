@@ -37,3 +37,6 @@ logs/
 
 # Ignorer les données téléchargées depuis OpenFDA
 data/openfda_drug_events/
+
+#Ignorer les fichiers .csv
+data/*.csv
