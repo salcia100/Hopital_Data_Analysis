@@ -178,7 +178,8 @@ data/dataset_faers_unlabeled.csv: Lignes pour lesquelles aucun service n’a pu 
 
 logs/log_add_service_labels_YYYY-MM-DD_HH-MM-SS.txt
 Fichier log contenant :les chemins d’entrée et de sortie, le nombre de lignes annotées et non annotées, la répartition par service, les erreurs éventuelles
----
+
+=== Début faers_add_service_labels ===
 Nombre de lignes initiales : 5753966
 Annotation des lignes avec un service...
 Lignes annotées (service non nul)   : 2147620
