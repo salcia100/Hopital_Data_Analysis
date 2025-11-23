@@ -130,3 +130,51 @@ Nombre final d’enregistrements : 5753966
 
 Export CSV terminé : data/dataset_clean_faers_simple.csv
 ---
+
+## Script faers_add_service_labels.py Annotation automatique des services cliniques pour les rapports FAERS
+
+Ce script permet d’annoter automatiquement les rapports FAERS (issus d’OpenFDA) avec un service clinique pertinent, en se basant sur la réaction principale, l’indication thérapeutique et le nom du médicament.
+
+Il s’agit de la quatrième étape du pipeline FAERS, après :
+  fda_fetch.py : téléchargement massif des données
+  extract_reactions.py : extraction des termes MedDRA
+  faers_dataset_cleaning.py : construction du dataset propre
+
+## Objectif
+Attribuer à chaque enregistrement FAERS un service clinique parmi les spécialités suivantes :
+  cardiologie
+  pneumologie
+  gastro_hepatologie
+  nephrologie
+  hematologie
+  dermatologie
+  neurologie
+  psychiatrie
+  endocrinologie
+  gyneco_obstetrique
+  oncologie
+  infectiologie
+
+Le script produit deux datasets (annotés / non annotés) ainsi qu’un fichier de logs horodaté.
+
+## Principe de fonctionnement
+Le script applique plusieurs niveaux de règles pour inférer le service clinique :
+  Correspondance exacte: Certaines réactions sont directement associées à un service clinique.
+  Correspondance par mots-clés: 
+    -Chaque service possède une liste de mots-clés.
+    -Un ordre de priorité permet d’éviter les conflits.
+  Correspondance par indication thérapeutique: Exemple : "DIABETES MELLITUS" correspond à endocrinologie.
+  Correspondance par nom de médicament: Exemple : "INSULIN" correspond à endocrinologie.
+  Si aucune règle ne correspond, le service reste non défini.
+
+## Entrée
+Le script lit le fichier CSV nettoyé produit par faers_dataset_cleaning.py : data/dataset_clean_faers_simple.csv
+Ce fichier contient notamment :report_id ,main_reaction ,all_reactions ,drug_name ,drug_indication ,date et autres champs FAERS nettoyés
+
+## Sorties
+data/dataset_faers_labeled_service.csv: Lignes pour lesquelles un service clinique a été identifié.
+
+data/dataset_faers_unlabeled.csv: Lignes pour lesquelles aucun service n’a pu être déterminé.
+
+logs/log_add_service_labels_YYYY-MM-DD_HH-MM-SS.txt
+Fichier log contenant :les chemins d’entrée et de sortie, le nombre de lignes annotées et non annotées, la répartition par service, les erreurs éventuelles
