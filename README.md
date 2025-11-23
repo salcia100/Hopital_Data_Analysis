@@ -178,3 +178,25 @@ data/dataset_faers_unlabeled.csv: Lignes pour lesquelles aucun service n’a pu 
 
 logs/log_add_service_labels_YYYY-MM-DD_HH-MM-SS.txt
 Fichier log contenant :les chemins d’entrée et de sortie, le nombre de lignes annotées et non annotées, la répartition par service, les erreurs éventuelles
+---
+Nombre de lignes initiales : 5753966
+Annotation des lignes avec un service...
+Lignes annotées (service non nul)   : 2147620
+Lignes non annotées (service NaN)   : 3606346
+Répartition par service :
+  - cardiologie          : 275634
+  - dermatologie         : 285828
+  - endocrinologie       : 135855
+  - gastro_hepatologie   : 298904
+  - gyneco_obstetrique   : 66890
+  - hematologie          : 89247
+  - infectiologie        : 140052
+  - nephrologie          : 74438
+  - neurologie           : 190016
+  - oncologie            : 346810
+  - pneumologie          : 165789
+  - psychiatrie          : 78157
+ Export df_labeled   ->\data\dataset_faers_labeled_service.csv
+ Export df_unlabeled ->\data\dataset_faers_unlabeled.csv
+=== FIN faers_add_service_labels ===
+---
