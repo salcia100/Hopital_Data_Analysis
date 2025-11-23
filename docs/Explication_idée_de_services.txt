@@ -1,0 +1,87 @@
+Explication du Processus de Classification des Patients (FAERS)
+
+1ère partie : Processus complet
+Étape 1 – Construire un dataset propre
+
+On utilise le script faers_dataset_cleaning.py pour produire le fichier dataset_clean_faers_simple.csv.
+Chaque ligne représente un rapport patient–médicament–réaction contenant : âge, sexe, réaction principale, médicament, indication, gravité, date, etc.
+C’est la matière première du modèle.
+
+Étape 2 – Créer un ensemble de patients 100% sûrs (données annotées)
+
+On sélectionne une partie du dataset et on attribue manuellement un service médical (ex : cardiologie, dermatologie, neurologie…).
+Cette annotation est basée sur :
+    la réaction principale,
+    l’indication,
+    le médicament suspect.
+
+On ajoute une colonne service uniquement pour ces cas sûrs.
+
+Étape 3 – Séparer données annotées et non annotées
+df_labeled : les cas avec un service connu
+df_unlabeled : les cas non classés
+Seul df_labeled est utilisé pour entraîner le modèle.
+
+Étape 4 – Transformer les variables en features numériques
+
+On convertit les variables du dataset :
+    numériques : âge, poids, gravité…
+    catégorielles : sexe, voie d’administration…
+    textuelles : réaction principale, indication (via TF-IDF).
+
+Étape 5 – Entraîner un modèle supervisé
+
+On choisit un modèle (Logistic Regression, RandomForest, XGBoost, etc.).
+On entraîne le modèle sur X_train / y_train et on évalue ses performances.
+
+Étape 6 – Prédire le service des patients non classés
+
+On transforme df_unlabeled de la même manière que le dataset d’entraînement.
+Le modèle produit une prédiction : service_pred.
+
+On peut appliquer un seuil de confiance :
+    0.9 → accepté automatiquement
+    0.7–0.9 → vérification manuelle
+    <0.7 → laissé « non classé »
+
+Étape 7 – Amélioration itérative (active learning)
+
+On corrige les cas incertains et on les ajoute à df_labeled.
+On réentraîne le modèle.
+Le système devient progressivement plus précis au fil des itérations.
+
+2ème partie : Explication détaillée de l’étape 3
+1. Création des deux groupes de patients
+Groupe 1 : Patients avec service connu
+
+Ce sont les patients pour lesquels on connaît le service avec certitude.
+On ajoute leur service dans une colonne « service ».
+Ces données servent à entraîner le modèle.
+
+Groupe 2 : Patients non classés
+
+Ce sont les patients dont on ne connaît pas le service.
+On inscrit « non_classe » dans la colonne service.
+Ce groupe sera classé automatiquement plus tard.
+
+2. Entraînement du modèle supervisé
+
+Le modèle apprend à associer les caractéristiques du patient
+(réaction, médicament suspect, âge, indication…)
+au service médical fourni dans les données annotées.
+
+Il en déduit des règles statistiques basées sur les cas sûrs.
+
+3. Prédiction des patients non classés
+
+Une fois entraîné, le modèle prédit un service pour chaque patient dont le service est « non_classe ».
+On peut utiliser un seuil de confiance pour filtrer les prédictions :
+    90% : accepté
+    70–90% : vérification
+    <70% : laissé non classé
+
+4. Boucle d’amélioration (Active Learning)
+
+On réévalue les cas où le modèle hésite,
+on les réannote si nécessaire,
+puis on les ajoute à l’ensemble d’entraînement.
