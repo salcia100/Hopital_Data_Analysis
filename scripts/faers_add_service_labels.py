@@ -338,7 +338,7 @@ def infer_service(row: pd.Series) -> Optional[str]:
 
 def main() -> None:
     if not os.path.exists(INPUT_CSV):
-        log(f"❌ Fichier introuvable : {INPUT_CSV}")
+        log(f"Fichier introuvable : {INPUT_CSV}")
         raise SystemExit(1)
 
     log("Chargement du dataset propre...")
