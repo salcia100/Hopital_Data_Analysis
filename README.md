@@ -207,7 +207,7 @@ Ce script applique l'algorithme **Apriori** sur les données FAERS nettoyées po
 
 ---
 
-## 📋 Objectif
+## Objectif
 
 Identifier les associations fréquentes entre médicaments dans les rapports FAERS, du type :
 
@@ -220,7 +220,7 @@ Ces règles d'association peuvent révéler :
 
 ---
 
-## ⚙️ Principe de fonctionnement
+## Principe de fonctionnement
 
 Le script utilise l'algorithme **Apriori** (via la bibliothèque `mlxtend`) pour :
 
@@ -233,7 +233,7 @@ Le script utilise l'algorithme **Apriori** (via la bibliothèque `mlxtend`) pour
 
 ---
 
-## 📥 Entrée
+## Entrée
 
 Le script lit le fichier CSV nettoyé produit par `faers_dataset_cleaning.py` :
 
@@ -268,7 +268,7 @@ MIN_CONFIDENCE = 0.1       # Confidence minimum (10%)
 
 ---
 
-## 📊 Exemple de résultat
+## Exemple de résultat
 
 ```
 ==== RÉSUMÉ DEBUG =====
@@ -306,7 +306,7 @@ Il s'agit de la **sixième étape** du pipeline FAERS, après :
 
 ---
 
-## 📋 Objectif
+## Objectif
 
 Identifier des **groupes de médicaments** ayant des comportements similaires en termes de :
 - **Fréquence d'utilisation** (nombre de rapports)
@@ -320,7 +320,7 @@ Ces clusters peuvent révéler :
 
 ---
 
-## ⚙️ Principe de fonctionnement
+## Principe de fonctionnement
 
 Le script utilise l'algorithme **KMeans** (via `scikit-learn`) pour :
 
@@ -337,7 +337,7 @@ Le script utilise l'algorithme **KMeans** (via `scikit-learn`) pour :
 
 ---
 
-## 📥 Entrée
+## Entrée
 
 Le script lit le fichier CSV nettoyé produit par `faers_dataset_cleaning.py` :
 
@@ -353,7 +353,7 @@ Ce fichier doit contenir :
 
 ---
 
-## 📤 Sorties
+## Sorties
 
 ### 1. Fichier CSV des clusters
 
@@ -377,7 +377,7 @@ Fichier log contenant :
 
 ---
 
-## 📊 Exemple de résultat
+## Exemple de résultat
 
 ```
 ==== RESUME DEBUG =====
@@ -416,3 +416,81 @@ DEBUG: apercu des medicaments par cluster :
 OK: fin du script clustering_medicaments.py
 ```
 ---
+# pharma_descriptive.py — Statistiques descriptives sur les médicaments (FAERS / OpenFDA)
+
+Ce script réalise une **analyse descriptive** des données FAERS (FDA Adverse Event Reporting System)
+issues d’OpenFDA, à partir d’un dataset nettoyé au format CSV.
+
+Il permet d’obtenir une première vision globale de l’utilisation des médicaments
+mentionnés dans les rapports d’événements indésirables.
+
+---
+
+## Objectif
+
+Fournir des **indicateurs statistiques simples et exploitables** sur les médicaments :
+- Identifier les **médicaments les plus fréquemment rapportés**
+- Analyser la **consommation journalière** des médicaments au fil du temps
+
+Ce script constitue une **étape exploratoire** du pipeline FAERS, utile avant :
+- l’extraction de règles d’association
+- le clustering
+- les analyses temporelles avancées
+
+---
+
+## Fonctionnalités
+
+- Chargement du dataset FAERS nettoyé
+- Détection automatique :
+  - de la colonne médicament (`drug_name` ou `medicinalproduct`)
+  - de la colonne date (`date` ou `drug_startdate`)
+- Conversion et validation des dates
+- Calcul du **Top 20 des médicaments** les plus fréquents
+- Agrégation de la **consommation journalière par médicament**
+- Export des résultats au format CSV
+- Génération d’un **log détaillé horodaté** pour chaque exécution
+
+---
+
+## Entrée
+
+Le script lit le fichier CSV produit par `faers_dataset_cleaning.py` :
+
+---
+## Sorties
+
+### Top 20 des médicaments
+
+Fichier :data/top_drugs.csv
+### Consommation journalière par médicament
+
+Fichier :data/daily_usage.csv
+### Logs d’exécution
+
+Fichier :logs/log_pharma_descriptive_YYYY-MM-DD_HH-MM-SS.log
+
+---
+## Exemple de résumé affiché
+DEBUG: calcul du Top 20 des médicaments...
+OK: Top 20 médicaments sauvegardé -> c:\projets\Projet data mining\data\top_drugs.csv
+DEBUG: aperçu Top 5 médicaments :
+  - HUMIRA : 275112
+  - ENBREL : 138724
+  - REVLIMID : 105468
+  - DUPIXENT : 94947
+  - TYSABRI : 62241
+
+DEBUG: calcul de la consommation journalière par médicament...
+OK: consommation journalière sauvegardée -> c:\projets\Projet data mining\data\daily_usage.csv
+
+===== RÉSUMÉ DEBUG =====
+- Nombre total de lignes analysées : 5753966
+- Médicaments distincts           : 67520
+- Jours distincts                 : 6888
+- Top médicaments exportés        : 20
+
+OK: fin du script pharma_descriptive.py
+
+--- 
+
