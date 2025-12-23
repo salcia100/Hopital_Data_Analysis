@@ -56,7 +56,12 @@ def log(msg: str) -> None:
     Args:
         msg: message à afficher/enregistrer.
     """
-    print(msg)
+    try:
+        print(msg)
+    except UnicodeEncodeError:
+        # Fallback pour Windows : remplacer les caractères Unicode problématiques
+        print(msg.encode('ascii', 'replace').decode('ascii'))
+    
     try:
         with open(LOG_FILE, "a", encoding="utf-8") as f:
             f.write(msg + "\n")
@@ -232,11 +237,11 @@ def main():
     log(f"- Support minimum             : {MIN_SUPPORT}")
     log(f"- Confidence minimum          : {MIN_CONFIDENCE}")
 
-    log("\nDEBUG: aperçu des meilleures règles :")
+    log("\nDEBUG: apercu des meilleures regles :")
     for idx, row in rules.head(5).iterrows():
         antecedent = list(row['antecedents'])[0] if len(row['antecedents']) == 1 else row['antecedents']
         consequent = list(row['consequents'])[0] if len(row['consequents']) == 1 else row['consequents']
-        log(f"  - {antecedent} ⇒ {consequent}")
+        log(f"  - {antecedent} => {consequent}")
         log(f"    Support: {row['support']:.4f}, Confidence: {row['confidence']:.4f}, Lift: {row['lift']:.4f}")
 
     log("\nOK: fin du script pharma_apriori.py")
