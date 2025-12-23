@@ -293,3 +293,126 @@ DEBUG: apercu des meilleures regles :
 OK: fin du script pharma_apriori.py
 ```
 ---
+# Script `clustering_medicaments.py` — Clustering des médicaments par profil d'utilisation
+
+Ce script applique l'algorithme **KMeans** sur les données FAERS nettoyées pour regrouper les médicaments selon leurs **profils d'utilisation**.
+
+Il s'agit de la **sixième étape** du pipeline FAERS, après :
+- `fda_fetch.py` : téléchargement massif des données
+- `extract_reactions.py` : extraction des termes MedDRA
+- `faers_dataset_cleaning.py` : construction du dataset propre
+- `faers_add_service_labels.py` : annotation des services cliniques
+- `pharma_apriori.py` : extraction de règles d'association
+
+---
+
+## 📋 Objectif
+
+Identifier des **groupes de médicaments** ayant des comportements similaires en termes de :
+- **Fréquence d'utilisation** (nombre de rapports)
+- **Durée moyenne de traitement**
+- **Saisonnalité** (jour moyen de la semaine)
+
+Ces clusters peuvent révéler :
+- Des **classes thérapeutiques** similaires
+- Des **profils de prescription** distincts (aigu vs chronique)
+- Des **patterns temporels** d'utilisation
+
+---
+
+## ⚙️ Principe de fonctionnement
+
+Le script utilise l'algorithme **KMeans** (via `scikit-learn`) pour :
+
+1. **Extraire des features par médicament** :
+   - `frequency` : nombre total de rapports mentionnant ce médicament
+   - `mean_duration` : durée moyenne de traitement (en jours)
+   - `mean_dow` : jour moyen de la semaine (0=lundi, 6=dimanche)
+
+2. **Normaliser les features** avec StandardScaler (moyenne=0, écart-type=1)
+
+3. **Appliquer KMeans** pour regrouper les médicaments en N clusters
+
+4. **Analyser les clusters** : statistiques moyennes par groupe
+
+---
+
+## 📥 Entrée
+
+Le script lit le fichier CSV nettoyé produit par `faers_dataset_cleaning.py` :
+
+```
+data/dataset_clean_faers_simple.csv
+```
+
+Ce fichier doit contenir :
+- `report_id` : identifiant unique du rapport FAERS
+- `drug_name` ou `medicinalproduct` : nom du médicament
+- `date` ou `drug_startdate` : date du rapport (pour saisonnalité)
+- `drug_startdate` et `drug_enddate` (optionnel) : pour calculer la durée
+
+---
+
+## 📤 Sorties
+
+### 1. Fichier CSV des clusters
+
+```
+data/clustering_medicaments.csv
+```
+### 2. Fichier de log horodaté
+
+```
+logs/log_clustering_medicaments_YYYY-MM-DD_HH-MM-SS.log
+```
+
+Fichier log contenant :
+- Les chemins d'entrée et de sortie
+- Le nombre de médicaments et lignes analysées
+- Les statistiques des features (min/max)
+- La distribution des clusters
+- Les statistiques moyennes par cluster
+- Les top médicaments par cluster
+- Les erreurs éventuelles
+
+---
+
+## 📊 Exemple de résultat
+
+```
+==== RESUME DEBUG =====
+- Lignes analysees            : 5753966
+- Medicaments uniques         : 67520
+- Nombre de clusters          : 3
+- Features utilisees          : frequency, mean_duration, mean_dow
+- Inertie du modele           : 78172.71
+
+DEBUG: apercu des medicaments par cluster :
+
+  Cluster 0 - Top 3 medicaments :
+    - NIASPAN
+      Frequence: 5262.0, Duree: 0.00j, Jour: 4.54
+    - LATISSE 0.03%
+      Frequence: 1874.0, Duree: 0.00j, Jour: 4.37
+    - ORTHO EVRA
+      Frequence: 1833.0, Duree: 0.00j, Jour: 5.40
+
+  Cluster 1 - Top 3 medicaments :
+    - HUMIRA
+      Frequence: 275112.0, Duree: 0.00j, Jour: 2.25
+    - ENBREL
+      Frequence: 138724.0, Duree: 0.00j, Jour: 2.15
+    - REVLIMID
+      Frequence: 105468.0, Duree: 0.00j, Jour: 2.03
+
+  Cluster 2 - Top 3 medicaments :
+    - TAXOTERE
+      Frequence: 5849.0, Duree: 0.00j, Jour: 1.13
+    - LUPKYNIS
+      Frequence: 2896.0, Duree: 0.00j, Jour: 1.35
+    - NUTROPIN AQ
+      Frequence: 1812.0, Duree: 0.00j, Jour: 1.42
+
+OK: fin du script clustering_medicaments.py
+```
+---
