@@ -493,4 +493,68 @@ OK: consommation journalière sauvegardée -> c:\projets\Projet data mining\data
 OK: fin du script pharma_descriptive.py
 
 --- 
+# pharma_forecast.py — Prévision des rapports FAERS
+
+## Description
+Le script `pharma_forecast.py` permet de réaliser une **prévision simple** du nombre
+quotidien de rapports FAERS associés à un médicament donné.
+
+Il s’appuie sur une **régression linéaire** afin d’estimer l’évolution future
+du nombre de déclarations sur une période définie (par défaut : 30 jours).
+
+Ce script est destiné à une **analyse exploratoire** et constitue une base
+avant l’utilisation de modèles de prévision plus avancés.
+
+---
+
+## Données d’entrée
+
+Le script utilise le fichier :data/dataset_clean_faers_simple.csv
+## Fonctionnalités
+
+- Chargement du dataset FAERS nettoyé
+- Filtrage par médicament cible
+- Agrégation du nombre de rapports par jour
+- Entraînement d’un modèle de régression linéaire
+- Prévision du nombre de rapports sur N jours futurs
+- Export des résultats en CSV
+- Génération de logs détaillés
+- Génération automatique d’un graphique des prévisions
+
+---
+## Exemple de résumé affiché
+DEBUG: chargement du dataset FAERS...
+OK: 5753966 lignes chargées
+
+DEBUG: détection des colonnes...
+OK: colonne médicament détectée : 'drug_name'
+OK: colonne date détectée : 'date'
+
+DEBUG: préparation des données...
+OK: 4151 lignes pour le médicament PARACETAMOL
+OK: série temporelle construite (5332 jours)
+
+DEBUG: entraînement du modèle de régression linéaire...
+OK: modèle entraîné
+
+DEBUG: génération de la prévision...
+OK: fichier de prévision généré -> c:\projets\Projet data mining\data\pharma_forecast_PARACETAMOL.csv
+
+===== RÉSUMÉ DEBUG =====
+- Médicament analysé       : PARACETAMOL
+- Jours historiques        : 5332
+- Jours prévus             : 30
+- Moyenne prédite (jour)   : 1.88
+
+DEBUG: aperçu des premières prédictions :
+  - 2021-09-22 : 1.88
+  - 2021-09-23 : 1.88
+  - 2021-09-24 : 1.88
+  - 2021-09-25 : 1.88
+  - 2021-09-26 : 1.88
+
+OK: fin du script pharma_forecast.py
+
+---
+
 
