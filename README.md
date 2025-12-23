@@ -201,3 +201,95 @@ Répartition par service :
  Export df_unlabeled ->\data\dataset_faers_unlabeled.csv
 === FIN faers_add_service_labels ===
 ---
+# Script `pharma_apriori.py` — Extraction de règles d'association entre médicaments
+
+Ce script applique l'algorithme **Apriori** sur les données FAERS nettoyées pour découvrir des **règles d'association** entre médicaments (co-prescriptions fréquentes).
+
+---
+
+## 📋 Objectif
+
+Identifier les associations fréquentes entre médicaments dans les rapports FAERS, du type :
+
+> **Si un patient prend le médicament A, il prend aussi souvent le médicament B**
+
+Ces règles d'association peuvent révéler :
+- Des **co-prescriptions courantes** (ex: antihypertenseur + diurétique)
+- Des **polythérapies typiques** (ex: chimiothérapies combinées)
+- Des **interactions médicamenteuses potentielles**
+
+---
+
+## ⚙️ Principe de fonctionnement
+
+Le script utilise l'algorithme **Apriori** (via la bibliothèque `mlxtend`) pour :
+
+1. **Filtrer les médicaments fréquents** (apparaissant au moins `MIN_DRUG_COUNT` fois)
+2. **Construire des transactions** (paniers de médicaments par `report_id`)
+3. **Supprimer les doublons** dans chaque transaction
+4. **Encoder en matrice one-hot** (format requis pour Apriori)
+5. **Extraire les itemsets fréquents** (combinaisons de médicaments apparaissant ensemble)
+6. **Générer les règles d'association** avec métriques : support, confidence, lift
+
+---
+
+## 📥 Entrée
+
+Le script lit le fichier CSV nettoyé produit par `faers_dataset_cleaning.py` :
+
+```
+data/dataset_clean_faers_simple.csv
+```
+
+Ce fichier contient notamment :
+- `report_id` : identifiant unique du rapport FAERS
+- `drug_name` ou `medicinalproduct` : nom du médicament
+- autres champs FAERS (réactions, dates, patient, etc.)
+
+---
+
+## Paramètres configurables
+
+Les paramètres suivants sont définis en début de script et peuvent être ajustés :
+
+```python
+MIN_DRUG_COUNT = 50        # Médicament doit apparaître au moins 50 fois
+MAX_TRANSACTIONS = 50000   # Max transactions pour limiter la RAM
+MIN_SUPPORT = 0.0005       # Support minimum (~25 occurrences sur 50 000)
+MIN_CONFIDENCE = 0.1       # Confidence minimum (10%)
+```
+
+### Recommandations d'ajustement :
+
+- **Si aucune règle n'est trouvée** : baisser `MIN_SUPPORT` ou `MIN_CONFIDENCE`
+- **Si trop de règles** : augmenter `MIN_SUPPORT` ou `MIN_CONFIDENCE`
+- **Si RAM insuffisante** : réduire `MAX_TRANSACTIONS`
+- **Si trop de médicaments rares** : augmenter `MIN_DRUG_COUNT`
+
+---
+
+## 📊 Exemple de résultat
+
+```
+==== RÉSUMÉ DEBUG =====
+- Transactions analysées      : 745
+- Itemsets fréquents          : 1145
+- Règles d'association        : 936
+- Support minimum             : 0.0005
+- Confidence minimum          : 0.1
+
+DEBUG: apercu des meilleures regles :
+  - YASMIN => YAZ
+    Support: 0.0013, Confidence: 1.0000, Lift: 745.0000
+  - LACOSAMIDE. => TOPAMAX
+    Support: 0.0013, Confidence: 1.0000, Lift: 372.5000
+  - CRIZALK => CRIZOTINIB
+    Support: 0.0027, Confidence: 1.0000, Lift: 372.5000
+  - CRIZOTINIB => CRIZALK
+    Support: 0.0027, Confidence: 1.0000, Lift: 372.5000
+  - LAMIVUDINE. => LAMIVUDINE
+    Support: 0.0013, Confidence: 1.0000, Lift: 248.3333
+
+OK: fin du script pharma_apriori.py
+```
+---
