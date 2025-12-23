@@ -125,7 +125,7 @@ for root, dirs, files in os.walk(BASE_FOLDER):
 log(f"Nombre de fichiers JSON trouvés : {len(json_files)}")
 
 if len(json_files) == 0:
-    log("⚠ Aucun fichier JSON trouvé dans data/openfda_drug_events/")
+    log("Aucun fichier JSON trouvé dans data/openfda_drug_events/")
     raise SystemExit(1)
 
 for path in tqdm(json_files, desc="Traitement JSON"):
@@ -147,7 +147,7 @@ log(f"Nombre total d'enregistrements extraits : {len(clean_records)}")
 df = pd.DataFrame(clean_records)
 
 if df.empty:
-    log("⚠ Dataset vide.")
+    log("Dataset vide.")
     raise SystemExit(1)
 
 df.dropna(subset=["main_reaction", "drug_name"], inplace=True)
