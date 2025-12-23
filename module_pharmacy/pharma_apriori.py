@@ -140,7 +140,7 @@ def main():
             if s == "" or s.lower() == "nan":
                 continue
             cleaned.append(s.upper())
-        # ⚠ ICI : on supprime les doublons dans une même transaction
+        # ICI : on supprime les doublons dans une même transaction
         cleaned = sorted(set(cleaned))
         return cleaned
 
